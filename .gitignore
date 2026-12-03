@@ -1,0 +1,18 @@
+# PlatformIO and editor output
+.pio/
+.vscode/
+*.elf
+*.bin
+*.map
+__pycache__/
+# Local configuration and credentials
+include/secrets.h
+web/firebase-config.js
+.env
+.env.*
+*.pem
+*.key
+# Private reports and raw capture files
+*.pdf
+*.pcap
+*.pcapng

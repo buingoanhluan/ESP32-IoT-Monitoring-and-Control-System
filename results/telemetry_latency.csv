@@ -1,0 +1,2 @@
+packet_id,rtt_ms,estimated_one_way_ms,reported_average_estimated_one_way_ms,esp_tx_payload_bits,web_rx_payload_bits,web_ack_payload_bits,esp_rx_ack_payload_bits
+86,500,250,294.47,744,744,1144,1144

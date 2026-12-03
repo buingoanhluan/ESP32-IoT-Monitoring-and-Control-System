@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Home IoT Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    /* CSS bổ sung để xoay cánh quạt khi motor chạy và tạo hiệu ứng nút bấm điều khiển motor */
+    .fa-spin-custom {
+      animation: fa-spin 1s infinite linear;
+    }
+    .motor-btn-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 15px;
+    }
+    .btn-motor-on { background-color: #3498db !important; }
+    .btn-motor-off { background-color: #7f8c8d !important; }
+  </style>
+</head>
+
+<body>
+  <div class="bg bg1"></div>
+  <div class="bg bg2"></div>
+
+  <main class="dashboard">
+
+  <header class="school-header">
+  <div class="header-inner">
+    <img src="logo.webp" alt="Logo trường" class="school-logo">
+
+    <div class="header-content">
+      <h1>TRƯỜNG ĐẠI HỌC CÔNG NGHỆ KỸ THUẬT TP.HCM</h1>
+      <h2>KHOA ĐIỆN - ĐIỆN TỬ</h2>
+      <h3>SMART HOME IOT</h3>
+
+      <div class="header-bottom">
+        <div class="status-box">
+          <span class="dot" id="statusDot"></span>
+          <div>
+            <p>Firebase</p>
+            <h4 id="connectStatus">Đang kết nối...</h4>
+          </div>
+        </div>
+
+        <div id="clock"></div>
+      </div>
+    </div>
+  </div>
+  </header>
+
+    <section class="overview">
+      <div class="overview-card">
+        <i class="fa-solid fa-microchip"></i>
+        <div>
+          <p>Bộ điều khiển</p>
+          <h3>ESP32 Wokwi</h3>
+        </div>
+      </div>
+
+      <div class="overview-card">
+        <i class="fa-solid fa-cloud"></i>
+        <div>
+          <p>Nền tảng</p>
+          <h3>Firebase</h3>
+        </div>
+      </div>
+
+      <div class="overview-card">
+        <i class="fa-solid fa-wifi"></i>
+        <div>
+          <p>Kết nối</p>
+          <h3>Realtime</h3>
+        </div>
+      </div>
+
+      <div class="overview-card">
+        <i class="fa-solid fa-shield-halved"></i>
+        <div>
+          <p>Trạng thái</p>
+          <h3 id="systemStatus">Đang cập nhật</h3>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+
+      <div class="card card-yellow sensor">
+        <div class="card-head">
+          <div>
+            <p>Cảm biến</p>
+            <h2>Nhiệt độ</h2>
+          </div>
+          <div class="icon">
+            <i class="fa-solid fa-temperature-three-quarters"></i>
+          </div>
+        </div>
+
+        <div class="value">
+          <span id="temperature">--</span>
+          <small>°C</small>
+        </div>
+
+        <div class="progress"></div>
+        <span class="sub">DHT Sensor</span>
+      </div>
+
+      <div class="card card-blue sensor">
+        <div class="card-head">
+          <div>
+            <p>Cảm biến</p>
+            <h2>Khoảng cách</h2>
+          </div>
+          <div class="icon">
+            <i class="fa-solid fa-ruler-horizontal"></i>
+          </div>
+        </div>
+
+        <div class="value">
+          <span id="distance">--</span>
+          <small>cm</small>
+        </div>
+
+        <div class="progress"></div>
+        <span class="sub">HC-SR04 Sensor</span>
+      </div>
+
+      <div class="card card-green sensor">
+        <div class="card-head">
+          <div>
+            <p>Cảm biến</p>
+            <h2>Khí gas</h2>
+          </div>
+          <div class="icon">
+            <i class="fa-solid fa-wind"></i>
+          </div>
+        </div>
+
+        <div class="value">
+          <span id="mq">--</span>
+          <small>ADC</small>
+        </div>
+
+        <div class="progress"></div>
+        <span class="sub">MQ Sensor</span>
+      </div>
+
+      <div class="card card-orange control-card">
+        <div class="card-head">
+          <div>
+            <p>Thiết bị</p>
+            <h2>Motor</h2>
+          </div>
+          <span id="motorBadge" class="badge">--</span>
+        </div>
+
+        <div class="motor-icon">
+          <i id="motorIcon" class="fa-solid fa-fan"></i>
+        </div>
+
+        <h3 id="motorStatus">Đang cập nhật</h3>
+
+        <div class="motor-btn-group">
+          <button disabled class="btn btn-on btn-motor-on" id="btnMotorOn">
+            <i class="fa-solid fa-play"></i> Quay
+          </button>
+          <button disabled class="btn btn-off btn-motor-off" id="btnMotorOff">
+            <i class="fa-solid fa-stop"></i> Dừng
+          </button>
+        </div>
+      </div>
+
+      <div class="card card-red sensor" id="dangerCard">
+        <div class="card-head">
+          <div>
+            <p>Cảnh báo</p>
+            <h2>Nguy hiểm</h2>
+          </div>
+          <div class="icon">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+        </div>
+
+        <div class="warning-display">
+          <span id="dangerStatus" style="font-weight: bold;">--</span>
+        </div>
+
+        <span class="sub">Safety Warning</span>
+      </div>
+
+      <div class="card card-purple control-card">
+        <div class="card-head">
+          <div>
+            <p>Thiết bị cảnh báo</p>
+            <h2>Đèn</h2>
+          </div>
+          <span id="ledBadge">OFF</span>
+        </div>
+
+        <div class="bulb-wrap" id="bulbWrap">
+          <div class="light-ray"></div>
+          <i id="bulb" class="fa-solid fa-lightbulb bulb off"></i>
+        </div>
+
+        <h3 id="ledStatus">Đèn đang tắt</h3>
+
+        <div class="btn-group">
+          <button disabled class="btn btn-on" id="btnLedOn">
+            <i class="fa-solid fa-power-off"></i>
+            Bật đèn
+          </button>
+
+          <button disabled class="btn btn-off" id="btnLedOff">
+            <i class="fa-solid fa-circle-xmark"></i>
+            Tắt đèn
+          </button>
+        </div>
+
+        <span class="sub">Đèn tự bật khi có cảnh báo nguy hiểm</span>
+      </div>
+
+    </section>
+
+    <section class="bottom-panel">
+      <div class="panel warning-panel">
+        <h2><i class="fa-solid fa-triangle-exclamation"></i> Cảnh báo hệ thống</h2>
+        <p>Hệ thống theo dõi nhiệt độ, khoảng cách, khí gas và trạng thái motor theo thời gian thực.</p>
+
+        <div class="alert-row">
+          <span>Nhiệt độ</span>
+          <b id="tempAlert">Đang giám sát</b>
+        </div>
+
+        <div class="alert-row">
+          <span>Khoảng cách</span>
+          <b id="distanceAlert">Đang giám sát</b>
+        </div>
+
+        <div class="alert-row">
+          <span>Khí gas</span>
+          <b id="mqAlert">Đang giám sát</b>
+        </div>
+      </div>
+
+      <div class="panel status-panel">
+        <h2><i class="fa-solid fa-circle-info"></i> Trạng thái thiết bị</h2>
+        <p>Dữ liệu được cập nhật trực tiếp từ Firebase Realtime Database.</p>
+
+        <div class="device-status">
+          <div class="status-item">
+            <span>Motor</span>
+            <b id="motorStateText">Đang cập nhật</b>
+          </div>
+
+          <div class="status-item">
+            <span>Đèn</span>
+            <b id="lightStateText">Đang cập nhật</b>
+          </div>
+
+          <div class="status-item">
+            <span>Cảnh báo</span>
+            <b id="dangerStateText">Đang cập nhật</b>
+          </div>
+
+          <div class="status-item">
+            <span>Firebase</span>
+            <b id="firebaseStateText">Đang kết nối</b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ===== PHẦN THÊM: ĐÁNH GIÁ ĐỘ TRỄ TRUYỀN DỮ LIỆU ===== -->
+    <section class="latency-panel">
+      <h2><i class="fa-solid fa-gauge-high"></i> Đánh giá độ trễ truyền dữ liệu</h2>
+      <p>ESP32 gửi gói test lên Firebase, web nhận gói và phản hồi ACK về lại ESP32. ESP32 tính tổng thời gian RTT và lấy RTT/2 làm độ trễ ước lượng một chiều.</p>
+
+      <div class="latency-grid">
+        <div class="latency-item">
+          <span>Packet ID</span>
+          <b id="latencyPacketId">--</b>
+        </div>
+        <div class="latency-item">
+          <span>RTT ESP32 ↔ Web</span>
+          <b id="latencyRtt">-- ms</b>
+        </div>
+        <div class="latency-item">
+          <span>Độ trễ RTT/2</span>
+          <b id="latencyOneWay">-- ms</b>
+        </div>
+        <div class="latency-item">
+          <span>Độ trễ trung bình</span>
+          <b id="latencyAverage">-- ms</b>
+        </div>
+        <div class="latency-item">
+          <span>ESP32 gửi</span>
+          <b id="espSendBits">-- bit</b>
+        </div>
+        <div class="latency-item">
+          <span>Web nhận</span>
+          <b id="webReceiveBits">-- bit</b>
+        </div>
+        <div class="latency-item">
+          <span>Web phản hồi ACK</span>
+          <b id="webAckBits">-- bit</b>
+        </div>
+        <div class="latency-item">
+          <span>ESP32 nhận ACK</span>
+          <b id="espAckReceiveBits">-- bit</b>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PHẦN THÊM: ĐÁNH GIÁ ĐỘ TRỄ 4 NÚT ĐIỀU KHIỂN ===== -->
+    <section class="latency-panel">
+      <h2><i class="fa-solid fa-toggle-on"></i> Đánh giá độ trễ 4 nút điều khiển</h2>
+      <p>Mỗi lần bấm một nút, web gửi lệnh xuống Firebase, ESP32 nhận lệnh và thực hiện thiết bị, sau đó ESP32 phản hồi ACK về web. Web tính RTT = thời điểm nhận ACK - thời điểm bấm nút, và lấy RTT/2 làm độ trễ ước lượng một chiều.</p>
+
+      <div class="command-summary-grid">
+        <div class="latency-item">
+          <span>Nút vừa bấm</span>
+          <b id="cmdLastButton">--</b>
+        </div>
+        <div class="latency-item">
+          <span>Command ID</span>
+          <b id="cmdLatencyId">--</b>
+        </div>
+        <div class="latency-item">
+          <span>Trạng thái ESP32 thực hiện</span>
+          <b id="cmdExecutedState">--</b>
+        </div>
+        <div class="latency-item">
+          <span>Độ trễ nút vừa bấm</span>
+          <b id="cmdLatencyOneWay">-- ms</b>
+        </div>
+      </div>
+
+      <div class="command-latency-table-wrap">
+        <table class="command-latency-table">
+          <thead>
+            <tr>
+              <th>Nút điều khiển</th>
+              <th>Command ID</th>
+              <th>RTT</th>
+              <th>Độ trễ RTT/2</th>
+              <th>Web gửi lệnh</th>
+              <th>ESP32 nhận lệnh</th>
+              <th>ESP32 phản hồi ACK</th>
+              <th>Web nhận ACK</th>
+              <th>Trạng thái ESP32</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Bật đèn</b></td>
+              <td id="cmdLedOnId">--</td>
+              <td id="cmdLedOnRtt">-- ms</td>
+              <td id="cmdLedOnOneWay">-- ms</td>
+              <td id="cmdLedOnWebBits">-- bit</td>
+              <td id="cmdLedOnEspRxBits">-- bit</td>
+              <td id="cmdLedOnEspAckBits">-- bit</td>
+              <td id="cmdLedOnWebAckBits">-- bit</td>
+              <td id="cmdLedOnState">--</td>
+            </tr>
+            <tr>
+              <td><b>Tắt đèn</b></td>
+              <td id="cmdLedOffId">--</td>
+              <td id="cmdLedOffRtt">-- ms</td>
+              <td id="cmdLedOffOneWay">-- ms</td>
+              <td id="cmdLedOffWebBits">-- bit</td>
+              <td id="cmdLedOffEspRxBits">-- bit</td>
+              <td id="cmdLedOffEspAckBits">-- bit</td>
+              <td id="cmdLedOffWebAckBits">-- bit</td>
+              <td id="cmdLedOffState">--</td>
+            </tr>
+            <tr>
+              <td><b>Chạy động cơ</b></td>
+              <td id="cmdMotorOnId">--</td>
+              <td id="cmdMotorOnRtt">-- ms</td>
+              <td id="cmdMotorOnOneWay">-- ms</td>
+              <td id="cmdMotorOnWebBits">-- bit</td>
+              <td id="cmdMotorOnEspRxBits">-- bit</td>
+              <td id="cmdMotorOnEspAckBits">-- bit</td>
+              <td id="cmdMotorOnWebAckBits">-- bit</td>
+              <td id="cmdMotorOnState">--</td>
+            </tr>
+            <tr>
+              <td><b>Dừng động cơ</b></td>
+              <td id="cmdMotorOffId">--</td>
+              <td id="cmdMotorOffRtt">-- ms</td>
+              <td id="cmdMotorOffOneWay">-- ms</td>
+              <td id="cmdMotorOffWebBits">-- bit</td>
+              <td id="cmdMotorOffEspRxBits">-- bit</td>
+              <td id="cmdMotorOffEspAckBits">-- bit</td>
+              <td id="cmdMotorOffWebAckBits">-- bit</td>
+              <td id="cmdMotorOffState">--</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <p>Academic team project · Dashboard and Firebase by teammates · Wokwi/ESP32 by Bùi Ngô Anh Luân</p>
+      <p>Đồ án IoT: Giám sát cảm biến và điều khiển thiết bị qua Firebase</p>
+    </footer>
+
+  </main>
+
+  <script type="module">
+    import("./dashboard.js").catch((error) => {
+      document.getElementById("connectStatus").textContent = "Chưa cấu hình Firebase";
+      document.getElementById("firebaseStateText").textContent = "Offline";
+      document.getElementById("systemStatus").textContent = "Chưa kết nối";
+      document.getElementById("statusDot").style.background = "#94a3b8";
+      console.warn("Dashboard not connected:", error.message);
+    });
+  </script>
+</body>
+</html>

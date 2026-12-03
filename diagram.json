@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "author": "Uri Shaked",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 9.6, "left": -100.76, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled1", "top": 89.54, "left": 317.03, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -124.5,
+      "left": 253.8,
+      "attrs": { "temperature": "9.7" }
+    },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": 137.1, "left": -338.6, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -123.3,
+      "left": 43.9,
+      "attrs": { "distance": "2" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 130.8,
+      "left": 138.6,
+      "attrs": { "color": "red", "flip": "1" }
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stepper1",
+      "top": -226.79,
+      "left": -210.77,
+      "attrs": { "size": "17", "display": "steps" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 167.15,
+      "left": 48,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-a4988", "id": "drv1", "top": -24, "left": -225.6, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "oled1:SCL", "esp:22", "green", [ "v-28.8", "h-124.5" ] ],
+    [ "oled1:SDA", "esp:21", "blue", [ "v-19.2", "h-124.73" ] ],
+    [ "oled1:GND", "esp:GND.2", "black", [ "v-57.6", "h-355.2" ] ],
+    [ "oled1:VCC", "esp:3V3", "red", [ "v-28.8", "h0.15", "v-67.2", "h-460.8", "v38.4" ] ],
+    [ "esp:34", "gas1:AOUT", "green", [ "h-9.45", "v19.2" ] ],
+    [ "gas1:VCC", "esp:3V3", "red", [ "h76.8", "v-135.3" ] ],
+    [ "gas1:GND", "esp:GND.1", "black", [ "h28.8", "v-58.4" ] ],
+    [ "esp:5", "ultrasonic1:TRIG", "green", [ "h124.8", "v-134.4", "v-19.2" ] ],
+    [ "ultrasonic1:ECHO", "esp:18", "yellow", [ "v19.2", "h-0.8", "v124.8" ] ],
+    [ "ultrasonic1:VCC", "esp:3V3", "red", [ "v28.8", "h-211.35" ] ],
+    [ "ultrasonic1:GND", "esp:GND.2", "black", [ "v67.2", "h-145.2" ] ],
+    [ "esp:2", "r1:1", "red", [ "h0" ] ],
+    [ "led1:A", "r1:2", "red", [ "v0" ] ],
+    [ "led1:C", "esp:GND.1", "black", [ "v57.6", "h-278.4", "v-67.2" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "v144", "h-268.7", "v19.2" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v9.6", "h-364.95" ] ],
+    [ "dht1:GND", "oled1:GND", "black", [ "v48", "h57.6" ] ],
+    [ "stepper1:A+", "drv1:1A", "green", [ "v0" ] ],
+    [ "stepper1:A-", "drv1:1B", "green", [ "v0" ] ],
+    [ "stepper1:B+", "drv1:2A", "green", [ "v0" ] ],
+    [ "drv1:2B", "stepper1:B-", "green", [ "h0" ] ],
+    [ "esp:25", "drv1:STEP", "green", [ "h-143.85", "v-76.8" ] ],
+    [ "drv1:DIR", "esp:26", "green", [ "h-28.8", "v76.8" ] ],
+    [ "esp:27", "drv1:ENABLE", "green", [ "h-182.25", "v-153.6" ] ],
+    [ "drv1:VDD", "esp:3V3", "red", [ "h0" ] ],
+    [ "drv1:GND.1", "esp:GND.1", "black", [ "v0" ] ],
+    [ "esp:5V", "drv1:VMOT", "orange", [ "h-57.45", "v-230.48" ] ],
+    [ "esp:GND.1", "drv1:GND.2", "black", [ "h0" ] ],
+    [ "drv1:RESET", "esp:3V3", "red", [ "h-19.2", "v-57.6", "h143.85" ] ],
+    [ "drv1:SLEEP", "drv1:RESET", "red", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
