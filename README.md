@@ -308,7 +308,7 @@ This repository presents the **complete team project**. The individual portfolio
 | Team member | Contribution |
 |---|---|
 | **[Bùi Ngô Anh Luân](https://github.com/buingoanhluan)** | Wokwi circuit design and simulation; ESP32 device-side firmware, sensor acquisition, OLED feedback, LED and hardware PWM motor control, local warning/obstacle logic, and the device side of the integrated communication interface. |
-| Lê Văn Hậu and Võ Gia Triết | Firebase Realtime Database and Web Dashboard development (collective teammate scope; individual division not specified). |
+| **[Lê Văn Hậu](https://github.com/lvhau671-crypto)** and Võ Gia Triết | Firebase Realtime Database and Web Dashboard development (collective teammate scope; individual division not specified). |
 | All three members | Integrated system, group report and historical project evaluation. |
 
 ### My contribution — Bùi Ngô Anh Luân
