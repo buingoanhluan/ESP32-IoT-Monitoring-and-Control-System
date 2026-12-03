@@ -320,5 +320,3 @@ See [CONTRIBUTORS.md](CONTRIBUTORS.md). Configuration isolation, documentation, 
 ## 12. Academic reference and credits
 
 Group report: *Thiết kế hệ thống truyền nhận dữ liệu từ Wokwi đến Web Dashboard thông qua Firebase* (June 2026). Faculty of Electrical and Electronics Engineering, Trường Đại học Công nghệ Kỹ thuật TP.HCM (HCM-UTE). Supervisor: ThS. Trịnh Quốc Thanh.
-
-The complete report is not bundled because it contains student IDs and original connection credentials. Selected non-credential figures are included with source captions. The team source, screenshots and university logo should be published only with the relevant permissions. No open-source license is assumed for shared or third-party material. The old database secret should be revoked by the Firebase owner before sharing the project.
